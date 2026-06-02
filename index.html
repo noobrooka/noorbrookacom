@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Citizenship AU">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="./manifest.json">
+<title>Australian Citizenship Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#0a0a0a !important;color:#f0f0f0;font-family:"Inter",sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:12px 10px 80px}
+.fsc{position:fixed;top:12px;right:12px;z-index:999;display:flex;align-items:center;gap:6px;background:#1a1a1a;border:1px solid #333;border-radius:99px;padding:5px 10px}
+.fsb{width:30px;height:30px;border-radius:50%;border:none;background:#2a2a2a;color:#f0f0f0;font-size:1rem;font-weight:900;cursor:pointer;line-height:1}
+.fsl{font-size:0.7rem;color:#777;min-width:28px;text-align:center;font-weight:700}
+.flash{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#001a08;border:1px solid #22c55e;color:#22c55e;font-size:0.75rem;font-weight:700;padding:4px 14px;border-radius:99px;opacity:0;transition:opacity 0.4s;z-index:500;white-space:nowrap;pointer-events:none}
+.flash.on{opacity:1}
+/* Header */
+.hdr{text-align:center;margin-bottom:16px;padding-top:10px}
+.dots{display:flex;gap:5px;justify-content:center;margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%}
+.hdr h1{font-size:1.5rem;font-weight:900;color:#C9A84C}
+.hdr .sub{color:#aaa;font-size:0.82rem;margin-top:5px}
+.hdr .credit{color:#C9A84C;font-size:1rem;font-weight:900;margin-top:8px}
+/* Card */
+.card{background:#111;border:1px solid #2a2a2a;border-radius:16px;padding:22px 18px;width:100%;max-width:820px}
+/* Resume */
+.resume{background:#1a1400;border:2px solid #C9A84C;border-radius:13px;padding:13px 16px;margin-bottom:12px;width:100%;max-width:820px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rt{font-weight:700;color:#C9A84C;font-size:0.9rem}
+.rs{color:#ccc;font-size:0.78rem;margin-top:2px}
+.rbtns{display:flex;gap:7px}
+.btng{padding:8px 16px;border-radius:9px;border:none;cursor:pointer;background:#C9A84C;color:#000;font-weight:700;font-size:0.85rem;font-family:inherit}
+.btnd{padding:8px 16px;border-radius:9px;border:none;cursor:pointer;background:#2a2a2a;color:#aaa;font-weight:700;font-size:0.85rem;font-family:inherit}
+/* Home */
+.hi{font-size:2.8rem;margin-bottom:10px;text-align:center}
+.ht{font-size:1.25rem;font-weight:900;color:#C9A84C;margin-bottom:4px;text-align:center}
+.hs{color:#aaa;font-size:0.85rem;line-height:1.7;margin-bottom:18px;text-align:center;font-family:"Cairo",sans-serif}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.sb{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:11px;padding:11px 6px;text-align:center}
+.sn{font-size:1.5rem;font-weight:900;color:#C9A84C}
+.sl{font-size:0.72rem;color:#777;margin-top:2px;font-family:"Cairo",sans-serif}
+.note{background:#001a08;border:1px solid #22c55e55;border-radius:11px;padding:11px 14px;margin-bottom:16px;font-size:0.82rem;color:#22c55e;line-height:1.7;font-family:"Cairo",sans-serif}
+.btns{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#00563B,#006845);color:#fff;font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer}
+/* Progress */
+.pw{width:100%;max-width:820px;margin-bottom:12px}
+.pt{display:flex;justify-content:space-between;font-size:0.82rem;color:#777;margin-bottom:5px}
+.pb{height:4px;background:#222;border-radius:99px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,#00563B,#C9A84C);border-radius:99px;transition:width 0.5s}
+.sr2{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.bk{font-size:0.78rem;padding:3px 10px;border-radius:99px;font-weight:700}
+.bok{background:rgba(34,197,94,0.15);color:#22c55e;border:1px solid rgba(34,197,94,0.3)}
+.bbad{background:rgba(239,68,68,0.15);color:#ef4444;border:1px solid rgba(239,68,68,0.3)}
+.ct{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.ctag{font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:99px}
+/* Bilingual grid */
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:820px;margin-bottom:10px}
+.qc{background:#111;border:1px solid #2a2a2a;border-radius:13px;padding:15px 13px}
+.ql{font-size:0.68rem;color:#777;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.qt{font-size:1rem;font-weight:700;line-height:1.55;color:#fff;margin-bottom:13px}
+.os{display:flex;flex-direction:column;gap:7px}
+.ob{border-radius:9px;padding:9px 10px;cursor:pointer;font-size:0.88rem;font-weight:600;color:#f0f0f0;display:flex;align-items:center;gap:8px;width:100%;border:1px solid #2a2a2a;background:#1c1c1c;font-family:inherit;text-align:left}
+.ob-ar{font-family:"Cairo",sans-serif;direction:rtl;flex-direction:row-reverse;text-align:right}
+.ob:disabled{cursor:default}
+.ob.ok{background:#001a08;border-color:#22c55e}
+.ob.ng{background:#1a0008;border-color:#ef4444}
+.ol{min-width:24px;height:24px;border-radius:6px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#777;flex-shrink:0}
+.ol.ok{background:#22c55e;color:#fff}
+.ol.ng{background:#ef4444;color:#fff}
+/* Feedback */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:820px;margin-bottom:10px}
+.fb{padding:12px 14px;border-radius:11px;font-size:0.88rem;font-weight:600;line-height:1.6}
+.fb-ar{direction:rtl;font-family:"Cairo",sans-serif}
+.fb-ok{background:#000 !important;border:2px solid #22c55e !important;color:#22c55e !important}
+.fb-ng{background:#000 !important;border:2px solid #ef4444 !important;color:#ef4444 !important}
+.fbt{font-weight:900;margin-bottom:4px;font-size:0.92rem}
+/* Next button */
+.btnn{width:100%;max-width:820px;padding:14px;border-radius:11px;border:none;background:linear-gradient(135deg,#00563B,#006845);color:#fff;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;margin-bottom:10px}
+/* Result */
+.rc{text-align:center}
+.re{font-size:3.5rem;margin-bottom:10px}
+.rtit{font-size:1.5rem;font-weight:900;color:#C9A84C;margin-bottom:3px}
+.rtar{font-family:"Cairo",sans-serif;font-size:1rem;color:#f0f0f0;margin-bottom:14px}
+.rp{font-size:3rem;font-weight:900;margin:10px 0}
+.rm{padding:12px 16px;border-radius:11px;font-weight:700;margin:10px 0;font-size:0.9rem;line-height:1.7}
+.rm-ok{background:#000;border:2px solid #22c55e;color:#22c55e}
+.rm-ng{background:#000;border:2px solid #ef4444;color:#ef4444}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.rst{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:11px;padding:13px}
+.rsn{font-size:1.8rem;font-weight:900}
+.rsl{font-size:0.75rem;color:#777;margin-top:3px;font-family:"Cairo",sans-serif}
+.btnr{width:100%;padding:13px;border-radius:11px;border:none;background:linear-gradient(135deg,#C9A84C,#a8832a);color:#000;font-family:inherit;font-size:0.95rem;font-weight:900;cursor:pointer}
+.ft{margin-top:18px;color:#555;font-size:0.68rem;text-align:center;font-family:"Cairo",sans-serif}
+@media(max-width:540px){.bg,.fg{grid-template-columns:1fr}.fsc{top:8px;right:8px;padding:4px 8px;gap:4px}.fsb{width:26px;height:26px;font-size:0.9rem}}
+</style>
+</head>
+<body>
+
+<div class="fsc">
+  <button class="fsb" onclick="cfs(-1)">A-</button>
+  <span class="fsl" id="fsl">16</span>
+  <button class="fsb" onclick="cfs(1)">A+</button>
+</div>
+<div class="flash" id="fl">Saved</div>
+
+<div class="hdr">
+  <div class="dots">
+    <div class="dot" style="background:#00247D"></div>
+    <div class="dot" style="background:#fff"></div>
+    <div class="dot" style="background:#CC0000"></div>
+    <div class="dot" style="background:#C9A84C"></div>
+    <div class="dot" style="background:#00563B"></div>
+  </div>
+  <h1>&#127462;&#127482; Citizenship Test</h1>
+  <div class="sub">Bilingual EN &#8596; AR &#124; &#1579;&#1606;&#1575;&#1574;&#1610; &#1575;&#1604;&#1604;&#1594;&#1577;</div>
+  <div class="credit">&#10024; by Noor Brooka</div>
+</div>
+
+<!-- HOME -->
+<div id="pg-home" style="width:100%;max-width:820px;display:flex;flex-direction:column;align-items:center">
+  <div id="resume-box" class="resume" style="display:none">
+    <div>
+      <div class="rt">&#128204; Saved progress | &#1578;&#1602;&#1583;&#1605; &#1605;&#1581;&#1601;&#1608;&#1592;</div>
+      <div class="rs" id="resume-info"></div>
+    </div>
+    <div class="rbtns">
+      <button class="btng" onclick="startQuiz(false)">Continue &#8592; | &#1575;&#1587;&#1578;&#1603;&#1605;&#1575;&#1604;</button>
+      <button class="btnd" onclick="startQuiz(true)">New | &#1580;&#1583;&#1610;&#1583;</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hi">&#128203;</div>
+    <div class="ht">Are you ready? &#160;<span style="font-family:Cairo,sans-serif;color:#f0f0f0;font-size:0.85em">&#1607;&#1604; &#1623;&#1606;&#1578; &#1605;&#1587;&#1578;&#1593;&#1583;&#1567;</span></div>
+    <div class="hs">&#1603;&#1604; &#1587;&#1572;&#1575;&#1604; &#1610;&#1592;&#1607;&#1585; &#1576;&#1575;&#1604;&#1573;&#1606;&#1580;&#1604;&#1610;&#1586;&#1610;&#1577; &#1608;&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; &#1580;&#1606;&#1576;&#1575;&#1611; &#1604;&#1580;&#1606;&#1576;<br>Each question appears in English and Arabic side by side.</div>
+    <div class="sg">
+      <div class="sb"><div class="sn">55</div><div class="sl">Q | &#1587;&#1572;&#1575;&#1604;</div></div>
+      <div class="sb"><div class="sn">4</div><div class="sl">Parts | &#1623;&#1580;&#1586;&#1575;&#1569;</div></div>
+      <div class="sb"><div class="sn">75%</div><div class="sl">Pass | &#1604;&#1604;&#1606;&#1580;&#1575;&#1581;</div></div>
+    </div>
+    <div class="note">&#9888; &#1610;&#1580;&#1576; &#1575;&#1604;&#1573;&#1580;&#1575;&#1576;&#1577; &#1593;&#1604;&#1609; &#1580;&#1605;&#1610;&#1593; &#1571;&#1587;&#1574;&#1604;&#1577; &#1575;&#1604;&#1602;&#1610;&#1605; &#1576;&#1588;&#1603;&#1604; &#1589;&#1581;&#1610;&#1581; 100&#37;<br>All Values questions must be answered correctly to pass.</div>
+    <button class="btns" onclick="startQuiz(true)">Start Test &#8594; &#160;&#160; &#1575;&#1576;&#1583;&#1623; &#8592;</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="pg-quiz" style="width:100%;max-width:820px;display:none;flex-direction:column;align-items:center">
+  <div class="pw">
+    <div class="pt"><span id="q-num">Q1/55</span><span id="q-pct">0%</span></div>
+    <div class="pb"><div class="pf" id="pbar" style="width:0%"></div></div>
+    <div class="sr2">
+      <span class="bk bok">&#10003; <span id="c-cor">0</span></span>
+      <span class="bk bbad">&#10007; <span id="c-wrg">0</span></span>
+    </div>
+    <div class="ct" id="cat-tag"></div>
+  </div>
+  <div class="bg" id="bi-grid"></div>
+  <div class="fg" id="fb-grid" style="display:none"></div>
+  <button class="btnn" id="btn-next" style="display:none" onclick="nextQ()">Next | &#1575;&#1604;&#1578;&#1575;&#1604;&#1610; &#8594;</button>
+</div>
+
+<!-- RESULT -->
+<div id="pg-result" style="width:100%;max-width:820px;display:none;flex-direction:column;align-items:center">
+  <div class="card rc">
+    <div class="re" id="r-emoji"></div>
+    <div class="rtit" id="r-title"></div>
+    <div class="rtar" id="r-title-ar"></div>
+    <div class="rp" id="r-pct"></div>
+    <div class="rm" id="r-msg"></div>
+    <div class="rg">
+      <div class="rst"><div class="rsn" id="r-cor" style="color:#22c55e"></div><div class="rsl">Correct | &#1589;&#1581;&#1610;&#1581;</div></div>
+      <div class="rst"><div class="rsn" id="r-wrg" style="color:#ef4444"></div><div class="rsl">Wrong | &#1582;&#1591;&#1571;</div></div>
+    </div>
+    <button class="btnr" onclick="showHome()">&#128260; Restart | &#1571;&#1593;&#1583; &#1575;&#1604;&#1575;&#1582;&#1578;&#1576;&#1575;&#1585;</button>
+  </div>
+</div>
+
+<div class="ft">Our Common Bond | &#1585;&#1575;&#1576;&#1591;&#1606;&#1575; &#1575;&#1604;&#1605;&#1588;&#1578;&#1585;&#1603;</div>
+
+<script>
+var SK="aucit_v5",FK="aufs_v5";
+var fsz=parseInt(localStorage.getItem(FK)||"16");
+function applyF(){document.documentElement.style.fontSize=fsz+"px";document.getElementById("fsl").textContent=fsz;localStorage.setItem(FK,fsz);}
+function cfs(d){fsz=Math.min(24,Math.max(12,fsz+d));applyF();}
+applyF();
+
+function saveP(ix,cu,c,w){
+  try{localStorage.setItem(SK,JSON.stringify({ix:ix,cu:cu,c:c,w:w}));}catch(e){}
+  var f=document.getElementById("fl");f.classList.add("on");
+  setTimeout(function(){f.classList.remove("on");},1500);
+}
+function loadP(){
+  try{
+    var r=localStorage.getItem(SK);
+    if(!r)return null;
+    var s=JSON.parse(r);
+    if(s&&s.ix&&s.cu<s.ix.length)return s;
+  }catch(e){}
+  return null;
+}
+function clearP(){try{localStorage.removeItem(SK);}catch(e){}}
+
+var CATS={
+  1:{ar:"ج1: استراليا",en:"P1: Australia",col:"#C9A84C"},
+  2:{ar:"ج2: الحقوق",en:"P2: Rights",col:"#60a5fa"},
+  3:{ar:"ج3: الحكومة",en:"P3: Government",col:"#c084fc"},
+  4:{ar:"ج4: القيم",en:"P4: Values",col:"#22c55e"}
+};
+var ARL=["أ","ب","ج","د"],ENL=["A","B","C","D"];
+var ALL=[{"c": 1, "h": 1, "a": 0, "aq": "متى وصل الأسطول الأول إلى أستراليا؟", "ao": ["26 يناير 1788", "1 يناير 1901", "25 أبريل 1915", "26 يناير 1851"], "ae": "وصل الأسطول الأول 11 سفينة في 26 يناير 1788 تحت قيادة الكابتن آرثر فيليب.", "eq": "When did the First Fleet arrive in Australia?", "eo": ["26 January 1788", "1 January 1901", "25 April 1915", "26 January 1851"], "ee": "The First Fleet of 11 ships arrived on 26 January 1788 under Captain Arthur Phillip."}, {"c": 1, "h": 1, "a": 1, "aq": "ماذا نحتفل في يوم أستراليا 26 يناير؟", "ao": ["استقلال أستراليا", "ذكرى وصول الأسطول الأول 1788", "توحيد المستعمرات", "انتهاء الحرب العالمية الثانية"], "ae": "يحتفل بيوم أستراليا في 26 يناير كل عام وهو ذكرى وصول الأسطول الأول من بريطانيا عام 1788.", "eq": "What does Australia Day 26 January commemorate?", "eo": ["Independence", "Arrival of First Fleet in 1788", "Federation of colonies", "End of World War II"], "ee": "Australia Day is on 26 January, the anniversary of the First Fleet arriving from Great Britain in 1788."}, {"c": 1, "h": 1, "a": 1, "aq": "متى تأسست كومنولث أستراليا؟", "ao": ["26 يناير 1788", "1 يناير 1901", "25 أبريل 1915", "27 مايو 1967"], "ae": "في 1 يناير 1901 تم توحيد المستعمرات المنفصلة في اتحاد يعرف بكومنولث أستراليا.", "eq": "When did the Commonwealth of Australia come into existence?", "eo": ["26 January 1788", "1 January 1901", "25 April 1915", "27 May 1967"], "ee": "On 1 January 1901, the separate colonies were united into the Commonwealth of Australia."}, {"c": 1, "h": 1, "a": 1, "aq": "ما هي اللغة الوطنية لأستراليا؟", "ao": ["الفرنسية", "الإنجليزية", "الإسبانية", "لا توجد لغة رسمية"], "ae": "اللغة الوطنية لأستراليا هي الإنجليزية وهي جزء من الهوية الوطنية.", "eq": "What is the national language of Australia?", "eo": ["French", "English", "Spanish", "No official language"], "ee": "The national language of Australia is English. It is part of the national identity."}, {"c": 1, "h": 0, "a": 2, "aq": "كم عدد الولايات في أستراليا؟", "ao": ["4", "5", "6", "8"], "ae": "تتكون أستراليا من 6 ولايات و 2 إقليم رئيسيين.", "eq": "How many states does Australia have?", "eo": ["4", "5", "6", "8"], "ee": "Australia has 6 states and 2 mainland territories."}, {"c": 1, "h": 1, "a": 2, "aq": "ما هي عاصمة أستراليا؟", "ao": ["سيدني", "ملبورن", "كانبيرا", "بريسبان"], "ae": "كانبيرا هي عاصمة أستراليا وتقع في الإقليم العاصمة الأسترالي ACT.", "eq": "What is the capital city of Australia?", "eo": ["Sydney", "Melbourne", "Canberra", "Brisbane"], "ee": "Canberra is the capital city of Australia, located in the Australian Capital Territory ACT."}, {"c": 1, "h": 0, "a": 2, "aq": "ما هي أكبر ولاية في أستراليا من حيث المساحة؟", "ao": ["كوينزلاند", "نيو ساوث ويلز", "أستراليا الغربية", "فيكتوريا"], "ae": "أستراليا الغربية هي أكبر الولايات مساحة وعاصمتها بيرث.", "eq": "Which is the largest state in Australia by area?", "eo": ["Queensland", "New South Wales", "Western Australia", "Victoria"], "ee": "Western Australia is the largest state. Its capital city is Perth."}, {"c": 1, "h": 1, "a": 1, "aq": "في أي عام بدأت حمى الذهب في أستراليا؟", "ao": ["1788", "1851", "1901", "1967"], "ae": "في عام 1851 اكتشف الذهب في نيو ساوث ويلز وفيكتوريا مما ضاعف عدد السكان خلال 10 سنوات.", "eq": "When did the gold rush begin in Australia?", "eo": ["1788", "1851", "1901", "1967"], "ee": "In 1851 gold was discovered in NSW and Victoria. In 10 years the population more than doubled."}, {"c": 1, "h": 1, "a": 1, "aq": "ما هي ألوان العلم الأبوريجيني الأسترالي؟", "ao": ["أحمر وأبيض وأزرق", "أسود وأحمر وأصفر", "أخضر وأزرق وأبيض", "أسود وأصفر وأخضر"], "ae": "العلم الأبوريجيني أسود للشعب الأصلي وأحمر للأرض ودائرة صفراء للشمس.", "eq": "What are the colours of the Australian Aboriginal Flag?", "eo": ["Red white and blue", "Black red and yellow", "Green blue and white", "Black yellow and green"], "ee": "The flag is black for Aboriginal peoples, red for the earth and a yellow circle for the sun."}, {"c": 1, "h": 1, "a": 1, "aq": "ما هي الزهرة الوطنية لأستراليا؟", "ao": ["زهرة الكنغر", "الأقاقيا الذهبية Golden Wattle", "زهرة البروتيا", "التيولب"], "ae": "الزهرة الوطنية هي الأقاقيا الذهبية والألوان الوطنية هي الأخضر والذهبي.", "eq": "What is the national flower of Australia?", "eo": ["Kangaroo paw", "Golden wattle", "Banksia", "Waratah"], "ee": "The national flower is the golden wattle. The national colours are green and gold."}, {"c": 1, "h": 0, "a": 2, "aq": "ما الحجر الكريم الوطني لأستراليا؟", "ao": ["الألماس", "الزمرد", "الأوبال", "الياقوت"], "ae": "الأوبال Opal هو الحجر الكريم الوطني لأستراليا.", "eq": "What is the national gemstone of Australia?", "eo": ["Diamond", "Emerald", "Opal", "Ruby"], "ee": "The opal is the national gemstone of Australia."}, {"c": 1, "h": 1, "a": 1, "aq": "ما اسم النشيد الوطني الأسترالي؟", "ao": ["God Save the King", "Advance Australia Fair", "Waltzing Matilda", "Land Down Under"], "ae": "النشيد الوطني هو Advance Australia Fair ويغنى في المناسبات الوطنية وحفلات الجنسية.", "eq": "What is the national anthem of Australia?", "eo": ["God Save the King", "Advance Australia Fair", "Waltzing Matilda", "Land Down Under"], "ee": "Advance Australia Fair is the national anthem, sung at citizenship ceremonies and national events."}, {"c": 1, "h": 1, "a": 2, "aq": "ما الذي يمثله نجم الكومنولث في العلم الأسترالي؟", "ao": ["الدول الست فقط", "الأقاليم فقط", "الولايات الست والأقاليم 7 نقاط", "الدول المشاركة في الحرب"], "ae": "نجم الكومنولث له 7 نقاط: 6 للولايات الست ونقطة واحدة للأقاليم.", "eq": "What does the Commonwealth Star on the Australian flag represent?", "eo": ["The 6 states only", "The territories only", "The 6 states and territories 7 points", "Countries in WWI"], "ee": "The Commonwealth Star has 7 points: six for the six states and one for the territories."}, {"c": 1, "h": 1, "a": 1, "aq": "ما هو يوم أنزاك ومتى يحتفل به؟", "ao": ["26 يناير الاستقلال", "25 أبريل تخليداً لتضحيات الجنود", "1 يناير توحيد الاتحاد", "26 مايو يوم الشعب الأصلي"], "ae": "يحتفل بيوم أنزاك في 25 أبريل تخليداً لذكرى الجنود الذين نزلوا في غاليبولي عام 1915.", "eq": "What is Anzac Day and when is it commemorated?", "eo": ["26 January Independence", "25 April honouring soldiers", "1 January federation", "26 May Sorry Day"], "ee": "Anzac Day is on 25 April, honouring soldiers who served and died especially at Gallipoli in 1915."}, {"c": 1, "h": 0, "a": 2, "aq": "كم عدد سفن الأسطول الأول؟", "ao": ["5 سفن", "8 سفن", "11 سفينة", "15 سفينة"], "ae": "الأسطول الأول تكون من 11 سفينة أبحرت من بريطانيا العظمى.", "eq": "How many ships made up the First Fleet?", "eo": ["5 ships", "8 ships", "11 ships", "15 ships"], "ee": "The First Fleet consisted of 11 ships that sailed from Great Britain."}, {"c": 1, "h": 0, "a": 2, "aq": "ما عاصمة ولاية نيو ساوث ويلز؟", "ao": ["ملبورن", "بريسبان", "سيدني", "أديلايد"], "ae": "سيدني هي عاصمة ولاية نيو ساوث ويلز وهي أكبر مدينة في أستراليا.", "eq": "What is the capital of New South Wales?", "eo": ["Melbourne", "Brisbane", "Sydney", "Adelaide"], "ee": "Sydney is the capital of New South Wales and the largest city in Australia."}, {"c": 1, "h": 0, "a": 2, "aq": "ما عاصمة ولاية كوينزلاند؟", "ao": ["سيدني", "داروين", "بريسبان", "هوبارت"], "ae": "بريسبان هي عاصمة ولاية كوينزلاند ثاني أكبر الولايات.", "eq": "What is the capital of Queensland?", "eo": ["Sydney", "Darwin", "Brisbane", "Hobart"], "ee": "Brisbane is the capital of Queensland, the second largest state."}, {"c": 1, "h": 0, "a": 2, "aq": "ما عاصمة ولاية فيكتوريا؟", "ao": ["سيدني", "أديلايد", "ملبورن", "بريسبان"], "ae": "ملبورن هي عاصمة ولاية فيكتوريا وهي أصغر الولايات القارية.", "eq": "What is the capital of Victoria?", "eo": ["Sydney", "Adelaide", "Melbourne", "Brisbane"], "ee": "Melbourne is the capital of Victoria, the smallest mainland state."}, {"c": 1, "h": 0, "a": 1, "aq": "ما عاصمة ولاية أستراليا الغربية؟", "ao": ["أديلايد", "بيرث", "داروين", "هوبارت"], "ae": "بيرث هي عاصمة أستراليا الغربية أكبر الولايات مساحة.", "eq": "What is the capital of Western Australia?", "eo": ["Adelaide", "Perth", "Darwin", "Hobart"], "ee": "Perth is the capital of Western Australia, the largest state by area."}, {"c": 1, "h": 0, "a": 0, "aq": "ما عاصمة ولاية تسمانيا؟", "ao": ["هوبارت", "داروين", "بيرث", "أديلايد"], "ae": "هوبارت هي عاصمة تسمانيا أصغر الولايات الأسترالية.", "eq": "What is the capital of Tasmania?", "eo": ["Hobart", "Darwin", "Perth", "Adelaide"], "ee": "Hobart is the capital of Tasmania, the smallest Australian state."}, {"c": 1, "h": 0, "a": 1, "aq": "ما عاصمة الإقليم الشمالي؟", "ao": ["بيرث", "داروين", "أديلايد", "هوبارت"], "ae": "داروين هي عاصمة الإقليم الشمالي وتقع في الشمال الاستوائي من أستراليا.", "eq": "What is the capital of the Northern Territory?", "eo": ["Perth", "Darwin", "Adelaide", "Hobart"], "ee": "Darwin is the capital of the Northern Territory, located in tropical northern Australia."}, {"c": 1, "h": 0, "a": 0, "aq": "ما عاصمة ولاية أستراليا الجنوبية؟", "ao": ["أديلايد", "بيرث", "هوبارت", "داروين"], "ae": "أديلايد هي عاصمة ولاية أستراليا الجنوبية وتشتهر بمناطق صنع النبيذ.", "eq": "What is the capital of South Australia?", "eo": ["Adelaide", "Perth", "Hobart", "Darwin"], "ee": "Adelaide is the capital of South Australia, known for its famous wine regions."}, {"c": 1, "h": 1, "a": 2, "aq": "ما هي الحيوانات الموجودة على درع الكومنولث الأسترالي؟", "ao": ["الكوالا والكنغر", "النمر والأسد", "الكنغر والإيمو", "الدب والذئب"], "ae": "يحتوي درع الكومنولث على الكنغر والإيمو وكلاهما من الحيوانات الأسترالية الأصلية.", "eq": "What animals appear on the Australian Commonwealth Coat of Arms?", "eo": ["Koala and kangaroo", "Tiger and lion", "Kangaroo and emu", "Bear and wolf"], "ee": "The Commonwealth Coat of Arms features a kangaroo and an emu, both native Australian animals."}, {"c": 2, "h": 1, "a": 1, "aq": "ما نظام الحكم في أستراليا؟", "ao": ["ملكية مطلقة", "ديمقراطية برلمانية", "جمهورية رئاسية", "نظام شيوعي"], "ae": "أستراليا دولة ذات ديمقراطية برلمانية حيث تأتي سلطة الحكومة من الشعب عبر الانتخابات.", "eq": "What system of government does Australia have?", "eo": ["Absolute monarchy", "Parliamentary democracy", "Presidential republic", "Communist state"], "ee": "Australia is a parliamentary democracy. The power of government comes from the people through elections."}, {"c": 2, "h": 1, "a": 1, "aq": "ما معنى سيادة القانون Rule of Law؟", "ao": ["الحكومة فوق القانون", "الجميع متساوون أمام القانون بمن فيهم المسؤولون", "القانون الديني يسبق القانون المدني", "القانون يختلف حسب الدين"], "ae": "سيادة القانون تعني أن لا أحد فوق القانون بما في ذلك رئيس الوزراء والشرطة ورجال الدين.", "eq": "What does the Rule of Law mean in Australia?", "eo": ["The government is above the law", "Everyone including those in power is equal under the law", "Religious law takes priority", "The law differs by religion"], "ee": "The Rule of Law means no person or group is above the law, including the PM, police, and religious leaders."}, {"c": 2, "h": 1, "a": 1, "aq": "هل التصويت إلزامي في الانتخابات الفيدرالية الأسترالية؟", "ao": ["لا اختياري", "نعم إلزامي", "فقط لمن هم فوق 21 سنة", "فقط للرجال"], "ae": "التصويت إلزامي في الانتخابات الفيدرالية للمواطنين الذين تجاوزوا 18 عاماً.", "eq": "Is voting compulsory in Australian federal elections?", "eo": ["No it is optional", "Yes it is compulsory", "Only for those over 21", "Only for men"], "ee": "Voting is compulsory in federal and state elections for all citizens aged 18 or over."}, {"c": 2, "h": 1, "a": 1, "aq": "ما مسؤوليات المواطن الأسترالي؟", "ao": ["التصويت فقط", "إطاعة القانون التصويت الدفاع الخدمة في هيئة المحلفين", "دفع الضرائب فقط", "العمل في الخدمة العامة"], "ae": "مسؤوليات المواطن إطاعة القوانين التصويت الدفاع عن أستراليا إذا لزم والخدمة في هيئة المحلفين.", "eq": "What are the responsibilities of an Australian citizen?", "eo": ["Voting only", "Obeying the law voting defending Australia jury service", "Paying taxes only", "Working in the Public Service"], "ee": "Responsibilities include obeying laws, voting in elections, defending Australia if needed, and jury service."}, {"c": 2, "h": 1, "a": 1, "aq": "ما الذي يعد امتيازاً للمواطن الأسترالي وليس مسؤولية؟", "ao": ["التصويت في الانتخابات", "الترشح للبرلمان", "إطاعة القانون", "الخدمة في هيئة المحلفين"], "ae": "الترشح للبرلمان هو امتياز أما التصويت وإطاعة القانون والخدمة في هيئة المحلفين فهي مسؤوليات.", "eq": "Which is a PRIVILEGE of Australian citizenship?", "eo": ["Voting in elections", "Seeking election to parliament", "Obeying the law", "Serving on a jury"], "ee": "Seeking election to parliament is a privilege. Voting, obeying the law and jury service are responsibilities."}, {"c": 2, "h": 0, "a": 2, "aq": "هل لأستراليا دين رسمي؟", "ao": ["نعم المسيحية", "نعم الإسلام", "لا يوجد دين رسمي", "نعم اليهودية"], "ae": "لا يوجد دين رسمي في أستراليا. الحكومة علمانية وتتعامل مع جميع المواطنين بالتساوي.", "eq": "Does Australia have an official national religion?", "eo": ["Yes Christianity", "Yes Islam", "No official national religion", "Yes Judaism"], "ee": "Australia has no official national religion. The government is secular and treats all citizens equally."}, {"c": 2, "h": 0, "a": 1, "aq": "ما هو مبدأ الفرصة العادلة Fair Go؟", "ao": ["الأغنياء يحصلون على فرص أفضل", "الجميع لديهم فرصة متساوية بغض النظر عن خلفيتهم", "الفرص محددة بالجنسية", "التعليم مجاني للجميع فقط"], "ae": "الفرصة العادلة تعني أن ما يحققه الشخص في الحياة يجب أن يكون نتيجة موهبته وعمله وجهده.", "eq": "What does the principle of a fair go mean?", "eo": ["Wealthy people get better opportunities", "Everyone has equal opportunity based on talent and effort", "Opportunities are tied to nationality", "Free education for all only"], "ee": "A fair go means what someone achieves should be the result of their talents and effort, not wealth or background."}, {"c": 3, "h": 1, "a": 2, "aq": "من هو رئيس الدولة في أستراليا؟", "ao": ["رئيس الوزراء", "الحاكم العام", "ملك أستراليا الملك تشارلز الثالث", "رئيس مجلس الشيوخ"], "ae": "رئيس الدولة في أستراليا هو ملك أستراليا صاحب الجلالة الملك تشارلز الثالث.", "eq": "Who is the Head of State of Australia?", "eo": ["The Prime Minister", "The Governor-General", "The King of Australia King Charles III", "The President of the Senate"], "ee": "The Head of State of Australia is the King of Australia, His Majesty King Charles III."}, {"c": 3, "h": 1, "a": 1, "aq": "ما دور الحاكم العام في أستراليا؟", "ao": ["قيادة الحكومة يومياً", "ممثل الملك في أستراليا", "رئيس مجلس الشيوخ", "قائد الجيش المنتخب"], "ae": "الحاكم العام هو ممثل الملك في أستراليا ويوقع القوانين ويؤدي مهام رسمية.", "eq": "What is the role of the Governor-General?", "eo": ["To run the government day-to-day", "To represent the King in Australia", "To chair the Senate", "To command the military"], "ee": "The Governor-General represents the King in Australia, signs Bills into law and performs ceremonial duties."}, {"c": 3, "h": 1, "a": 1, "aq": "ما الوثيقة التي تحكم نظام الحكم في أستراليا؟", "ao": ["إعلان الاستقلال", "الدستور الأسترالي", "ميثاق الحقوق", "قانون الاتحاد"], "ae": "الدستور الأسترالي Commonwealth of Australia Constitution Act 1900 هو القانون الأساسي الذي يحكم أستراليا.", "eq": "What document sets out the basic rules for government in Australia?", "eo": ["Declaration of Independence", "The Australian Constitution", "The Bill of Rights", "The Federation Act"], "ee": "The Commonwealth of Australia Constitution Act 1900 sets out the basic rules for the government of Australia."}, {"c": 3, "h": 1, "a": 1, "aq": "كم مجلساً يتكون منه البرلمان الأسترالي الفيدرالي؟", "ao": ["مجلس واحد", "مجلسان النواب والشيوخ", "ثلاثة مجالس", "أربعة مجالس"], "ae": "البرلمان الأسترالي يتكون من مجلسين مجلس النواب ومجلس الشيوخ.", "eq": "How many houses does the Australian Federal Parliament have?", "eo": ["One house", "Two House of Representatives and the Senate", "Three houses", "Four houses"], "ee": "The Australian Parliament has two Houses: the House of Representatives and the Senate."}, {"c": 3, "h": 1, "a": 1, "aq": "كيف يمكن تغيير الدستور الأسترالي؟", "ao": ["بقرار من رئيس الوزراء", "بتصويت في الاستفتاء الشعبي", "بقرار من مجلس الشيوخ فقط", "بقرار ملكي"], "ae": "لتغيير الدستور يجب إجراء استفتاء شعبي مع أغلبية مزدوجة.", "eq": "How can the Australian Constitution be changed?", "eo": ["By decision of the PM", "By a referendum public vote", "By the Senate alone", "By royal decree"], "ee": "The Constitution can only be changed by a referendum with a double majority, national majority and majority of states."}, {"c": 3, "h": 1, "a": 1, "aq": "كم عدد أعضاء مجلس الشيوخ في أستراليا؟", "ao": ["50", "76", "100", "150"], "ae": "مجلس الشيوخ يضم 76 عضواً: 12 من كل ولاية 72 و2 من كل إقليم رئيسي.", "eq": "How many senators does the Australian Senate have?", "eo": ["50", "76", "100", "150"], "ee": "The Senate has 76 senators: 12 from each of the 6 states plus 2 each from the ACT and NT."}, {"c": 3, "h": 1, "a": 1, "aq": "ما هي المحكمة العليا في أستراليا؟", "ao": ["المحكمة الفيدرالية", "المحكمة العليا High Court", "محكمة الاستئناف", "المحكمة الدستورية"], "ae": "المحكمة العليا الأسترالية هي أعلى محكمة ولها السلطة المطلقة في تطبيق وتفسير القوانين.", "eq": "What is the highest court in Australia?", "eo": ["The Federal Court", "The High Court of Australia", "The Court of Appeal", "The Constitutional Court"], "ee": "The High Court of Australia is the highest court and has ultimate power to apply and interpret Australian laws."}, {"c": 3, "h": 1, "a": 1, "aq": "ما مسؤولية الحكومة الفيدرالية وليس حكومة الولايات؟", "ao": ["المستشفيات والمدارس", "الدفاع والهجرة والشؤون الخارجية", "الطرق المحلية والحدائق", "الشرطة والإسعاف"], "ae": "الحكومة الفيدرالية مسؤولة عن الدفاع والهجرة والشؤون الخارجية والضرائب والضمان الاجتماعي.", "eq": "Which is a responsibility of the FEDERAL not state government?", "eo": ["Hospitals and schools", "Defence immigration and foreign affairs", "Local roads and parks", "Police and ambulance"], "ee": "The Federal Government handles defence, immigration, foreign affairs, taxation, and social security."}, {"c": 3, "h": 0, "a": 2, "aq": "من هو زعيم حكومة الولاية؟", "ao": ["رئيس الوزراء", "الحاكم", "رئيس الوزراء الإقليمي Premier", "الوزير الأول Chief Minister"], "ae": "زعيم حكومة الولاية يسمى Premier بينما زعيم حكومة الإقليم يسمى Chief Minister.", "eq": "What is the leader of a state government called?", "eo": ["Prime Minister", "Governor", "Premier", "Chief Minister"], "ee": "The leader of a state government is called the Premier. Territory leaders are called Chief Minister."}, {"c": 3, "h": 1, "a": 1, "aq": "ماذا حدث في استفتاء عام 1967 في أستراليا؟", "ao": ["منح المرأة حق التصويت", "إدراج الشعوب الأصلية في تعداد السكان الرسمي", "توحيد المستعمرات", "إلغاء عقوبة الإعدام"], "ae": "في استفتاء 1967 صوت أكثر من 90% من الأستراليين بنعم لإدراج الشعوب الأبوريجينية في التعداد السكاني الرسمي.", "eq": "What happened in the 1967 Referendum?", "eo": ["Women were given the right to vote", "Aboriginal peoples were included in the official population count", "The colonies were united", "Capital punishment was abolished"], "ee": "In the 1967 Referendum, over 90% of Australians voted Yes to include Aboriginal peoples in the Census."}, {"c": 3, "h": 0, "a": 1, "aq": "ما دور هيئة المحلفين في المحاكم الأسترالية؟", "ao": ["تحديد العقوبة", "الحكم بالبراءة أو الإدانة", "كتابة القوانين", "تعيين القضاة"], "ae": "هيئة المحلفين مكونة من مواطنين عاديين مهمتها الحكم بالبراءة أو الإدانة والقاضي هو من يحدد العقوبة.", "eq": "What is the role of a jury in Australian courts?", "eo": ["To determine the sentence", "To decide if a person is innocent or guilty", "To write the laws", "To appoint judges"], "ee": "A jury is a group of ordinary citizens who decide if a person is innocent or guilty. The judge determines the penalty."}, {"c": 3, "h": 0, "a": 1, "aq": "ما مسؤولية الحكومات المحلية في أستراليا؟", "ao": ["الدفاع والأمن القومي", "الطرق المحلية الحدائق جمع القمامة مرافق المجتمع", "المستشفيات والتعليم", "الهجرة والجنسية"], "ae": "الحكومات المحلية مسؤولة عن الطرق المحلية والحدائق وجمع القمامة والمكتبات ومراكز المجتمع.", "eq": "What are local governments responsible for in Australia?", "eo": ["Defence and national security", "Local roads parks rubbish collection and community facilities", "Hospitals and education", "Immigration and citizenship"], "ee": "Local governments are responsible for local roads, parks, rubbish collection, libraries and community centres."}, {"c": 3, "h": 0, "a": 0, "aq": "كيف تجرى الانتخابات في أستراليا من حيث السرية؟", "ao": ["بالاقتراع السري لا أحد يعلم لمن صوت", "بالتصويت العلني أمام الجميع", "عبر الإنترنت فقط", "عن طريق ممثل الحي"], "ae": "التصويت في أستراليا يتم بالاقتراع السري لا أحد يعلم لمن صوت ولا يحق لأحد الضغط عليك.", "eq": "How is voting conducted in Australian elections in terms of secrecy?", "eo": ["By secret ballot no one can know how you voted", "By open public vote", "Online only", "Through a neighbourhood representative"], "ee": "Voting in Australia is by secret ballot. No one is allowed to know whom you voted for."}, {"c": 4, "h": 1, "a": 1, "aq": "[قيم] ما الذي تعنيه المساواة بين الجنسين في أستراليا؟", "ao": ["للرجل حقوق أكثر", "الرجال والنساء لهم حقوق متساوية ويحظر التمييز", "المرأة لا تستطيع الترشح للبرلمان", "التساوي في الأجر فقط"], "ae": "الرجال والنساء لهم حقوق متساوية في التعليم والعمل والتصويت والترشح للبرلمان. التمييز بسبب الجنس مخالف للقانون.", "eq": "VALUES What does gender equality mean in Australia?", "eo": ["Men have more rights", "Men and women have equal rights discrimination is illegal", "Women cannot stand for parliament", "Equal pay only"], "ee": "Men and women have equal rights in education, work, voting and standing for parliament. Gender discrimination is against the law."}, {"c": 4, "h": 1, "a": 2, "aq": "[قيم] ما موقف أستراليا من العنف الأسري؟", "ao": ["مقبول في ظروف معينة", "شأن عائلي خاص", "مرفوض تماماً ومخالف للقانون", "يعالج بالتوجيه الديني فقط"], "ae": "العنف الأسري مرفوض تماماً في أستراليا وهو جريمة يعاقب عليها القانون. إذا كنت في خطر اتصل بالشرطة.", "eq": "VALUES What is the position on domestic violence in Australia?", "eo": ["Acceptable in some contexts", "A private family matter", "Completely unacceptable and illegal", "Handled only through religious counselling"], "ee": "Domestic violence is completely unacceptable and a serious criminal offence. Contact police if you are in danger."}, {"c": 4, "h": 1, "a": 2, "aq": "[قيم] ما موقف القانون الأسترالي من تعدد الزوجات؟", "ao": ["مسموح به للأسباب الدينية", "مسموح به بشروط", "محظور بالقانون", "مسموح به للمواطنين فقط"], "ae": "تعدد الزوجات محظور بالقانون الأسترالي ويعاقب عليه بعقوبات صارمة قد تصل للسجن.", "eq": "VALUES What is the legal status of polygamy in Australia?", "eo": ["Permitted for religious reasons", "Permitted with conditions", "Prohibited by law", "Permitted for citizens only"], "ee": "Polygamy is against the law in Australia and can result in severe legal penalties, including imprisonment."}, {"c": 4, "h": 1, "a": 1, "aq": "[قيم] ماذا يحدث عند تعارض القانون الأسترالي مع الممارسات الدينية؟", "ao": ["الدين يسبق القانون", "القانون الأسترالي يسود دائماً", "يحل الأمر بالتشاور", "يقرر القاضي من يسبق"], "ae": "عند أي تعارض بين القانون الأسترالي والممارسات الدينية القانون الأسترالي يسود دائماً.", "eq": "VALUES When Australian law conflicts with religious practice what happens?", "eo": ["Religion takes priority", "Australian law always prevails", "It is resolved by consultation", "A judge decides"], "ee": "Where there is a conflict between Australian law and religious practice, Australian law always prevails."}, {"c": 4, "h": 1, "a": 2, "aq": "[قيم] ما سن التصويت في أستراليا؟", "ao": ["16 سنة", "17 سنة", "18 سنة", "21 سنة"], "ae": "سن التصويت في أستراليا هو 18 سنة والتسجيل في قوائم الناخبين إلزامي.", "eq": "VALUES At what age can Australians vote?", "eo": ["16 years", "17 years", "18 years", "21 years"], "ee": "Voting is compulsory for all citizens aged 18 or over. Enrolment on the electoral roll is also compulsory."}, {"c": 4, "h": 1, "a": 1, "aq": "[قيم] ما موقف أستراليا من العنصرية؟", "ao": ["مقبولة في السياق الثقافي", "لا مكان لها في أستراليا وهي مخالفة للقانون", "مقبولة في الأماكن الخاصة", "تخضع لتقدير الفرد"], "ae": "العنصرية لا مكان لها في أستراليا. هي مخالفة للقانون وتشمل التعليقات العنصرية علناً أو على الإنترنت.", "eq": "VALUES What is the stance on racism in Australia?", "eo": ["Acceptable in a cultural context", "Has no place in Australia and is against the law", "Acceptable in private", "Subject to individual judgment"], "ee": "Racism has no place in Australia. It is illegal and includes racially abusive comments in public or online."}, {"c": 4, "h": 1, "a": 1, "aq": "[قيم] ما حق المرأة في قضايا الطلاق في أستراليا؟", "ao": ["الطلاق يحق للرجل فقط", "لكلا الطرفين حق طلب الطلاق حتى لو رفض الطرف الآخر", "يجب موافقة الطرفين", "يبت فيه بقرار ديني"], "ae": "في أستراليا يحق للزوج أو الزوجة طلب الطلاق حتى لو رفض الطرف الآخر. الطلاق مقبول قانونياً.", "eq": "VALUES What are the rights regarding divorce in Australia?", "eo": ["Only the husband can apply", "Either spouse may apply even if the other refuses", "Both parties must agree", "Decided by religious authority"], "ee": "Either a husband or a wife may apply for divorce, even if the other spouse refuses. Divorce is legally acceptable."}, {"c": 4, "h": 1, "a": 1, "aq": "[قيم] ما هو الزواج القسري وما حكمه في أستراليا؟", "ao": ["مسموح به بموافقة الأهل", "محظور بالقانون ويعاقب عليه", "مقبول في حالات معينة", "لا يوجد قانون يتعلق به"], "ae": "الزواج القسري محظور بالقانون الأسترالي ويعاقب عليه بعقوبات صارمة قد تصل للسجن.", "eq": "VALUES What is forced marriage and its legal status in Australia?", "eo": ["Permitted with parental consent", "Prohibited by law subject to serious penalties", "Acceptable in some circumstances", "No laws address it"], "ee": "Forced marriage is against Australian law and can result in severe penalties including imprisonment."}, {"c": 4, "h": 1, "a": 2, "aq": "[قيم] ما مبدأ المساواة أمام القانون في أستراليا؟", "ao": ["الأغنياء لهم معاملة أفضل", "المواطنون بالولادة أفضل حظاً", "الجميع متساوون أمام القانون بغض النظر عن الخلفية", "رجال الدين فوق القانون"], "ae": "جميع الناس في أستراليا بغض النظر عن الجنس أو الدين أو العرق أو الثروة متساوون أمام القانون.", "eq": "VALUES What is the principle of equality under the law?", "eo": ["Wealthy people get better treatment", "Citizens by birth have advantages", "All people are equal under the law regardless of background", "Religious leaders are above the law"], "ee": "All people in Australia regardless of gender, religion, race, age or background are equal under the law."}, {"c": 4, "h": 0, "a": 1, "aq": "[قيم] ما معنى المواطنة Mateship في الثقافة الأسترالية؟", "ao": ["التنافس بين الجيران", "مساعدة بعضنا البعض خاصة في الأوقات الصعبة", "الاحتفال بالمناسبات معاً فقط", "التضامن مع الحكومة"], "ae": "المواطنة Mateship هي قيمة أسترالية تعني مساعدة بعضنا البعض في الأوقات الصعبة والتطوع وخدمة المجتمع.", "eq": "VALUES What does mateship mean in Australian culture?", "eo": ["Competition between neighbours", "Helping each other especially in times of need", "Celebrating together only", "Solidarity with the government"], "ee": "Mateship means helping each other in times of need. Australia has a strong tradition of volunteering and community service."}, {"c": 4, "h": 0, "a": 1, "aq": "[قيم] ما الموقف الصحيح تجاه طلب الشرطة في أستراليا؟", "ao": ["يمكن رفض طلبات الشرطة", "يجب إطاعة الطلبات المشروعة للشرطة", "الشرطة لا تملك صلاحيات على المواطنين", "يحق رشوة الشرطة في حالات الطوارئ"], "ae": "يجب الامتثال للطلبات المشروعة للشرطة. رشوة الشرطة جريمة خطيرة في أستراليا حتى مجرد عرض الرشوة يعد جريمة.", "eq": "VALUES What is the correct attitude toward lawful police requests?", "eo": ["You can refuse police requests", "You should obey lawful requests from the police", "Police have no authority over citizens", "Bribing police is acceptable in emergencies"], "ee": "You should obey lawful requests from the police. Bribing a police officer is a serious crime, even offering a bribe is illegal."}, {"c": 4, "h": 1, "a": 1, "aq": "[قيم] ما هي القيم الأسترالية الأساسية؟", "ao": ["الحفاظ على الهوية البريطانية فقط", "الحرية والاحترام والعدالة والمساواة في الفرص", "الهيمنة الاقتصادية", "الحفاظ على الثقافة الأصلية فقط"], "ae": "القيم الأسترالية مبنية على الحرية والاحترام والعدالة والمساواة في الفرص.", "eq": "VALUES What are the core Australian values?", "eo": ["Preserving British identity only", "Freedom respect fairness and equality of opportunity", "Economic dominance", "Preserving only Indigenous culture"], "ee": "Australian values are based on freedom, respect, fairness and equality of opportunity."}];
+
+function shuf(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=r[i];r[i]=r[j];r[j]=t;}return r;}
+
+var QS=[],IDX=0,COR=0,WRG=0,DONE=false;
+
+function showPage(id){
+  ["pg-home","pg-quiz","pg-result"].forEach(function(p){
+    var el=document.getElementById(p);
+    el.style.display=p===id?"flex":"none";
+  });
+}
+
+function showHome(){
+  var s=loadP();
+  if(s&&s.cu>0){
+    document.getElementById("resume-box").style.display="flex";
+    document.getElementById("resume-info").textContent="Q"+(s.cu+1)+"/"+s.ix.length+"  correct:"+s.c+"  wrong:"+s.w;
+  }else{
+    document.getElementById("resume-box").style.display="none";
+  }
+  showPage("pg-home");
+}
+
+function startQuiz(fresh){
+  if(fresh||!loadP()){
+    clearP();
+    QS=shuf(ALL);IDX=0;COR=0;WRG=0;
+  }else{
+    var s=loadP();
+    QS=s.ix.map(function(i){return ALL[i];});
+    IDX=s.cu;COR=s.c;WRG=s.w;
+  }
+  DONE=false;
+  showPage("pg-quiz");
+  renderQ();
+}
+
+function renderQ(){
+  DONE=false;
+  var q=QS[IDX],tot=QS.length,pct=Math.round(IDX/tot*100),cat=CATS[q.c];
+  document.getElementById("q-num").textContent="Q"+(IDX+1)+"/"+tot;
+  document.getElementById("q-pct").textContent=pct+"%";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("c-cor").textContent=COR;
+  document.getElementById("c-wrg").textContent=WRG;
+  document.getElementById("cat-tag").innerHTML=
+    '<span class="ctag" style="border:1px solid '+cat.col+'44;background:'+cat.col+'18;color:'+cat.col+'">'+
+    (q.h?"&#128293; ":"")+cat.en+'</span>'+
+    '<span class="ctag" style="border:1px solid '+cat.col+'44;background:'+cat.col+'18;color:'+cat.col+';font-family:Cairo,sans-serif">'+
+    (q.h?"&#128293; ":"")+cat.ar+'</span>';
+
+  var enOpts="",arOpts="";
+  for(var i=0;i<4;i++){
+    enOpts+='<button class="ob" id="ob_en_'+i+'" onclick="pick('+i+')">'+
+      '<span class="ol" id="ol_en_'+i+'">'+ENL[i]+'</span>'+
+      '<span>'+q.eo[i]+'</span></button>';
+    arOpts+='<button class="ob ob-ar" id="ob_ar_'+i+'" onclick="pick('+i+')">'+
+      '<span>'+q.ao[i]+'</span>'+
+      '<span class="ol" id="ol_ar_'+i+'">'+ARL[i]+'</span></button>';
+  }
+
+  document.getElementById("bi-grid").innerHTML=
+    '<div class="qc">'+
+      '<div class="ql">&#127462;&#127482; English</div>'+
+      '<div class="qt">'+q.eq+'</div>'+
+      '<div class="os">'+enOpts+'</div>'+
+    '</div>'+
+    '<div class="qc" style="direction:rtl;font-family:Cairo,sans-serif">'+
+      '<div class="ql" style="direction:ltr;text-align:right">&#127462;&#127482; العربية</div>'+
+      '<div class="qt">'+q.aq+'</div>'+
+      '<div class="os">'+arOpts+'</div>'+
+    '</div>';
+
+  document.getElementById("fb-grid").style.display="none";
+  document.getElementById("btn-next").style.display="none";
+}
+
+function pick(i){
+  if(DONE)return;
+  DONE=true;
+  var q=QS[IDX],isOk=(i===q.a);
+  if(isOk)COR++;else WRG++;
+
+  for(var j=0;j<4;j++){
+    var oen=document.getElementById("ob_en_"+j);
+    var oar=document.getElementById("ob_ar_"+j);
+    var len=document.getElementById("ol_en_"+j);
+    var lar=document.getElementById("ol_ar_"+j);
+    if(oen)oen.disabled=true;
+    if(oar)oar.disabled=true;
+    if(j===q.a){
+      if(oen)oen.classList.add("ok");
+      if(oar)oar.classList.add("ok");
+      if(len){len.classList.add("ok");}
+      if(lar){lar.classList.add("ok");}
+    }else if(j===i){
+      if(oen)oen.classList.add("ng");
+      if(oar)oar.classList.add("ng");
+      if(len){len.classList.add("ng");}
+      if(lar){lar.classList.add("ng");}
+    }
+  }
+
+  var fc=isOk?"fb-ok":"fb-ng";
+  var et=isOk?"Correct!":"Incorrect";
+  var at=isOk?"اجابة صحيحة":"اجابة خاطئة";
+  document.getElementById("fb-grid").innerHTML=
+    '<div class="fb '+fc+'"><div class="fbt">'+et+'</div>'+q.ee+'</div>'+
+    '<div class="fb fb-ar '+fc+'"><div class="fbt">'+at+'</div>'+q.ae+'</div>';
+  document.getElementById("fb-grid").style.display="grid";
+
+  var bn=document.getElementById("btn-next");
+  bn.textContent=(IDX+1<QS.length)?"Next | التالي":"Results | النتيجة";
+  bn.style.display="block";
+
+  document.getElementById("c-cor").textContent=COR;
+  document.getElementById("c-wrg").textContent=WRG;
+  saveP(QS.map(function(q){return ALL.indexOf(q);}),IDX,COR,WRG);
+}
+
+function nextQ(){
+  var n=IDX+1;
+  if(n>=QS.length){clearP();showResult();}
+  else{IDX=n;renderQ();}
+}
+
+function showResult(){
+  var tot=QS.length,pct=Math.round(COR/tot*100),pass=pct>=75;
+  document.getElementById("r-emoji").textContent=pct>=90?"&#127942;":pct>=75?"&#127881;":pct>=50?"&#128218;":"&#128170;";
+  document.getElementById("r-title").textContent=pass?"Excellent Result!":"Keep Studying!";
+  document.getElementById("r-title-ar").textContent=pass?"أحسنت! نتيجة ممتازة":"استمر في المذاكرة";
+  document.getElementById("r-pct").innerHTML=pct+'%<span style="font-size:1rem;color:#555">/100</span>';
+  var msg=document.getElementById("r-msg");
+  msg.className="rm "+(pass?"rm-ok":"rm-ng");
+  msg.innerHTML=pass
+    ?"You would pass! Score above 75%<br><span style='font-family:Cairo,sans-serif'>ستنجح في الامتحان! نسبتك أعلى من 75%</span>"
+    :"Need more practice. 75% required.<br><span style='font-family:Cairo,sans-serif'>تحتاج مزيداً من المراجعة. المطلوب 75%</span>";
+  document.getElementById("r-cor").textContent=COR;
+  document.getElementById("r-wrg").textContent=WRG;
+  showPage("pg-result");
+}
+
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}
+showHome();
+</script>
+</body>
+</html>
